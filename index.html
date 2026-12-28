@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZUNO ESPORTS</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--main:#ff3030}
+body{
+font-family:Arial,sans-serif;
+background:#090909;color:white;
+overflow-x:hidden
+}
+header{
+padding:18px 6%;display:flex;
+justify-content:space-between;align-items:center;
+background:#111;position:sticky;top:0;z-index:10
+}
+.logo{font-size:24px;font-weight:900;color:white}
+.logo span{color:var(--main)}
+nav a{
+color:white;text-decoration:none;
+margin-left:20px;font-size:14px
+}
+.hero{
+min-height:570px;display:flex;
+align-items:center;justify-content:center;
+text-align:center;padding:40px 20px;
+background:linear-gradient(120deg,#190000,#101010,#260000);
+background-size:300% 300%;
+animation:bgmove 8s infinite alternate
+}
+@keyframes bgmove{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+.hero h1{font-size:clamp(38px,8vw,75px);font-weight:900}
+.hero h1 span{color:var(--main)}
+.hero p{margin:20px auto;color:#ccc;max-width:550px;line-height:1.7}
+.btn{
+display:inline-block;margin:10px;padding:15px 28px;
+background:var(--main);color:white;
+text-decoration:none;font-weight:bold;border-radius:8px;
+box-shadow:0 0 20px var(--main);
+transition:.3s
+}
+.btn:hover{transform:scale(1.07)}
+section{padding:65px 7%;text-align:center}
+section h2{font-size:32px;margin-bottom:30px}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:20px
+}
+.card{
+background:#171717;border:1px solid #333;
+padding:30px 15px;border-radius:15px;
+transition:.3s
+}
+.card:hover{border-color:var(--main);transform:translateY(-7px)}
+.card h3{color:var(--main);margin-bottom:12px}
+.card p{color:#aaa;line-height:1.6}
+.download{
+background:#151515;border-radius:20px;
+padding:45px 20px
+}
+footer{
+background:#111;text-align:center;padding:25px;color:#999
+}
+#opening{
+position:fixed;inset:0;background:#080808;
+display:flex;justify-content:center;align-items:center;
+flex-direction:column;z-index:100;
+animation:hide 1s ease 2.5s forwards
+}
+#opening h1{font-size:38px;animation:pulse 1s infinite alternate}
+#opening span{color:var(--main)}
+.loader{
+width:150px;height:4px;background:#333;
+margin-top:25px;overflow:hidden;border-radius:10px
+}
+.loader:after{
+content:"";display:block;width:40%;height:100%;
+background:var(--main);animation:load 1.5s infinite
+}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+@keyframes pulse{to{transform:scale(1.08);text-shadow:0 0 20px var(--main)}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+@media(max-width:600px){
+header{padding:16px 5%}
+nav a{margin-left:10px;font-size:12px}
+.hero{min-height:500px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+<h1>ZUNO <span>ESPORTS</span></h1>
+<p>WELCOME TO THE BATTLE</p>
+<div class="loader"></div>
+</div>
+
+<header>
+<div class="logo">ZUNO <span>ESPORTS</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#games">Games</a>
+<a href="#download">Download</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<h1>PLAY. <span>COMPETE.</span><br>WIN.</h1>
+<p>Welcome to ZUNO ESPORTS. Join tournaments, compete with players and show your skills.</p>
+<a class="btn" href="#download">DOWNLOAD APP</a>
+<a class="btn" href="#games">EXPLORE</a>
+</div>
+</div>
+
+<section id="games">
+<h2>TOURNAMENT MODES</h2>
+<div class="cards">
+<div class="card"><h3>Battle Royale</h3><p>Compete in exciting BR tournaments.</p></div>
+<div class="card"><h3>Clash Squad</h3><p>Show your squad fighting skills.</p></div>
+<div class="card"><h3>Lone Wolf</h3><p>One versus one competition.</p></div>
+<div class="card"><h3>UMP 1v1</h3><p>Challenge your opponent.</p></div>
+</div>
+</section>
+
+<section>
+<h2>HOW TO PLAY</h2>
+<div class="cards">
+<div class="card"><h3>01. Register</h3><p>Create your player account.</p></div>
+<div class="card"><h3>02. Join</h3><p>Select your favourite tournament.</p></div>
+<div class="card"><h3>03. Compete</h3><p>Play and show your skills.</p></div>
+<div class="card"><h3>04. Win</h3><p>Check results and leaderboard.</p></div>
+</div>
+</section>
+
+<section id="download">
+<div class="download">
+<h2>GET ZUNO ESPORTS APP</h2>
+<p style="color:#aaa">Download our official Android application.</p>
+<a class="btn" href="#" onclick="alert('APK coming soon!')">DOWNLOAD APK</a>
+</div>
+</section>
+
+<footer>
+<h3>ZUNO ESPORTS</h3>
+<p>Play • Compete • Win</p>
+<p style="margin-top:12px">© 2026 ZUNO ESPORTS. All Rights Reserved.</p>
+</footer>
+
+<script>
+const colors=["#ff3030","#00aaff","#a855f7","#ff8c00","#00c878"];
+let i=0;
+setInterval(()=>{
+document.documentElement.style.setProperty("--main",colors[i]);
+i=(i+1)%colors.length;
+},2500);
+</script>
+
+</body>
+</html>
