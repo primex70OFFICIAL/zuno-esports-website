@@ -1,169 +1,627 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZUNO ESPORTS</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zuno eSports — Free Fire Tournament APK Download</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-a: #e0f2fe;
+      --bg-b: #fff7ed;
+      --bg-c: #f8fafc;
+      --bg-d: #ecfeff;
+    }
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--main:#ff3030}
-body{
-font-family:Arial,sans-serif;
-background:#090909;color:white;
-overflow-x:hidden
-}
-header{
-padding:18px 6%;display:flex;
-justify-content:space-between;align-items:center;
-background:#111;position:sticky;top:0;z-index:10
-}
-.logo{font-size:24px;font-weight:900;color:white}
-.logo span{color:var(--main)}
-nav a{
-color:white;text-decoration:none;
-margin-left:20px;font-size:14px
-}
-.hero{
-min-height:570px;display:flex;
-align-items:center;justify-content:center;
-text-align:center;padding:40px 20px;
-background:linear-gradient(120deg,#190000,#101010,#260000);
-background-size:300% 300%;
-animation:bgmove 8s infinite alternate
-}
-@keyframes bgmove{
-0%{background-position:0% 50%}
-100%{background-position:100% 50%}
-}
-.hero h1{font-size:clamp(38px,8vw,75px);font-weight:900}
-.hero h1 span{color:var(--main)}
-.hero p{margin:20px auto;color:#ccc;max-width:550px;line-height:1.7}
-.btn{
-display:inline-block;margin:10px;padding:15px 28px;
-background:var(--main);color:white;
-text-decoration:none;font-weight:bold;border-radius:8px;
-box-shadow:0 0 20px var(--main);
-transition:.3s
-}
-.btn:hover{transform:scale(1.07)}
-section{padding:65px 7%;text-align:center}
-section h2{font-size:32px;margin-bottom:30px}
-.cards{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:20px
-}
-.card{
-background:#171717;border:1px solid #333;
-padding:30px 15px;border-radius:15px;
-transition:.3s
-}
-.card:hover{border-color:var(--main);transform:translateY(-7px)}
-.card h3{color:var(--main);margin-bottom:12px}
-.card p{color:#aaa;line-height:1.6}
-.download{
-background:#151515;border-radius:20px;
-padding:45px 20px
-}
-footer{
-background:#111;text-align:center;padding:25px;color:#999
-}
-#opening{
-position:fixed;inset:0;background:#080808;
-display:flex;justify-content:center;align-items:center;
-flex-direction:column;z-index:100;
-animation:hide 1s ease 2.5s forwards
-}
-#opening h1{font-size:38px;animation:pulse 1s infinite alternate}
-#opening span{color:var(--main)}
-.loader{
-width:150px;height:4px;background:#333;
-margin-top:25px;overflow:hidden;border-radius:10px
-}
-.loader:after{
-content:"";display:block;width:40%;height:100%;
-background:var(--main);animation:load 1.5s infinite
-}
-@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
-@keyframes pulse{to{transform:scale(1.08);text-shadow:0 0 20px var(--main)}}
-@keyframes hide{to{opacity:0;visibility:hidden}}
-@media(max-width:600px){
-header{padding:16px 5%}
-nav a{margin-left:10px;font-size:12px}
-.hero{min-height:500px}
-}
-</style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0f172a;
+      background: linear-gradient(135deg, var(--bg-a), var(--bg-b), var(--bg-c), var(--bg-d));
+      background-size: 320% 320%;
+      animation: bgFlow 12s ease-in-out infinite;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes gradGlide {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes softGlow {
+      0%, 100% {
+        box-shadow: 0 10px 26px -6px rgba(249, 115, 22, 0.35), 0 10px 26px -6px rgba(14, 165, 233, 0.3);
+      }
+      50% {
+        box-shadow: 0 14px 34px -4px rgba(14, 165, 233, 0.45), 0 14px 34px -4px rgba(249, 115, 22, 0.38);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0%, 65% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    /* Brand Wordmark Styling */
+    .zuno-wordmark {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #f97316, #fbbf24, #0284c7, #f97316);
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradGlide 6s ease infinite;
+    }
+
+    .zuno-sub {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /* Stylish Hero Headline */
+    .victory-headline {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      line-height: 0.98;
+      background: linear-gradient(100deg, #ea580c 0%, #f59e0b 28%, #0284c7 62%, #0ea5e9 85%, #ea580c 100%);
+      background-size: 280% 280%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradGlide 7s ease-in-out infinite;
+      filter: drop-shadow(0 6px 18px rgba(2, 132, 199, 0.16));
+    }
+
+    /* Animated Buttons & Borders */
+    .grad-btn {
+      background: linear-gradient(90deg, #f97316 0%, #fbbf24 34%, #ffffff 50%, #38bdf8 68%, #0284c7 100%);
+      background-size: 280% 280%;
+      animation: gradGlide 6s ease-in-out infinite, softGlow 4s ease-in-out infinite;
+      color: #0f172a;
+      font-weight: 800;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .grad-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .grad-border {
+      background: linear-gradient(135deg, #f97316, #fbbf24, #38bdf8, #0284c7, #f97316);
+      background-size: 280% 280%;
+      animation: gradGlide 7s ease infinite;
+    }
+
+    .pill-anim {
+      background: linear-gradient(90deg, #fff7ed, #e0f2fe, #fef3c7, #e0f2fe);
+      background-size: 260% 260%;
+      animation: gradGlide 8s ease infinite;
+    }
+
+    /* Tilted Phone Mockup */
+    .phone-tilt {
+      transform: rotate(-3.5deg);
+      transition: transform 0.35s ease;
+    }
+    .phone-tilt:hover {
+      transform: rotate(0deg) scale(1.015);
+    }
+
+    /* Card Shimmer Effect */
+    .card-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: shimmerSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+  </style>
 </head>
+<body class="min-h-screen antialiased selection:bg-sky-200 selection:text-slate-900">
 
-<body>
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b border-sky-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <div class="p-[2px] rounded-xl grad-border">
+          <div class="bg-white rounded-[10px] px-2.5 py-1.5 flex items-center gap-1.5">
+            <svg class="w-5 h-5 text-orange-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="leading-none">
+              <div class="zuno-wordmark text-sm sm:text-base">ZUNO</div>
+              <div class="zuno-sub text-[8px] font-bold text-slate-600">ESPORTS</div>
+            </div>
+          </div>
+        </div>
+      </a>
 
-<div id="opening">
-<h1>ZUNO <span>ESPORTS</span></h1>
-<p>WELCOME TO THE BATTLE</p>
-<div class="loader"></div>
-</div>
+      <!-- Social Quick Icons -->
+      <div class="hidden sm:flex items-center gap-2">
+        <a href="#install" aria-label="WhatsApp" class="w-9 h-9 rounded-xl bg-white border border-sky-200 flex items-center justify-center text-slate-700 hover:border-orange-400 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </a>
+        <a href="#modes" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-white border border-sky-200 flex items-center justify-center text-slate-700 hover:border-orange-400 transition">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+        </a>
+        <a href="#preview" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-white border border-sky-200 flex items-center justify-center text-slate-700 hover:border-orange-400 transition">
+          <i data-lucide="youtube" class="w-4 h-4"></i>
+        </a>
+      </div>
 
-<header>
-<div class="logo">ZUNO <span>ESPORTS</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#games">Games</a>
-<a href="#download">Download</a>
-</nav>
-</header>
+      <!-- Download CTA + Menu -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="openDownloadModal()" class="grad-btn px-4 py-2 rounded-xl text-sm flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download</span>
+        </button>
+        <button onclick="toggleMobileNav()" aria-label="Menu" class="w-10 h-10 rounded-xl bg-white border border-sky-200 flex items-center justify-center text-slate-800 hover:bg-sky-50 transition cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
 
-<div class="hero" id="home">
-<div>
-<h1>PLAY. <span>COMPETE.</span><br>WIN.</h1>
-<p>Welcome to ZUNO ESPORTS. Join tournaments, compete with players and show your skills.</p>
-<a class="btn" href="#download">DOWNLOAD APP</a>
-<a class="btn" href="#games">EXPLORE</a>
-</div>
-</div>
+    <!-- Mobile Dropdown -->
+    <div id="mobileNav" class="hidden border-t border-sky-100 bg-white/95 px-4 py-3 space-y-2 text-sm font-semibold text-slate-700">
+      <a href="#modes" onclick="toggleMobileNav()" class="block py-1.5 hover:text-orange-600">Tournament Modes</a>
+      <a href="#preview" onclick="toggleMobileNav()" class="block py-1.5 hover:text-orange-600">Live Match Preview</a>
+      <a href="#install" onclick="toggleMobileNav()" class="block py-1.5 hover:text-orange-600">How to Install</a>
+    </div>
+  </header>
 
-<section id="games">
-<h2>TOURNAMENT MODES</h2>
-<div class="cards">
-<div class="card"><h3>Battle Royale</h3><p>Compete in exciting BR tournaments.</p></div>
-<div class="card"><h3>Clash Squad</h3><p>Show your squad fighting skills.</p></div>
-<div class="card"><h3>Lone Wolf</h3><p>One versus one competition.</p></div>
-<div class="card"><h3>UMP 1v1</h3><p>Challenge your opponent.</p></div>
-</div>
-</section>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16">
+    <!-- Hero Section -->
+    <section class="grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-6 text-center lg:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-200/90 pill-anim text-xs font-extrabold tracking-wider text-orange-600 uppercase shadow-sm">
+          <span>Daily Tournaments</span>
+          <span class="text-slate-400">•</span>
+          <span class="text-sky-700">Zuno eSports APK</span>
+        </div>
 
-<section>
-<h2>HOW TO PLAY</h2>
-<div class="cards">
-<div class="card"><h3>01. Register</h3><p>Create your player account.</p></div>
-<div class="card"><h3>02. Join</h3><p>Select your favourite tournament.</p></div>
-<div class="card"><h3>03. Compete</h3><p>Play and show your skills.</p></div>
-<div class="card"><h3>04. Win</h3><p>Check results and leaderboard.</p></div>
-</div>
-</section>
+        <h1 class="victory-headline text-5xl sm:text-6xl lg:text-7xl">
+          Victory has a new name
+        </h1>
 
-<section id="download">
-<div class="download">
-<h2>GET ZUNO ESPORTS APP</h2>
-<p style="color:#aaa">Download our official Android application.</p>
-<a class="btn" href="#" onclick="alert('APK coming soon!')">DOWNLOAD APK</a>
-</div>
-</section>
+        <p class="text-slate-700 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+          Join <span class="zuno-wordmark text-base sm:text-lg not-italic">Zuno eSports</span> Free Fire tournaments.
+          <strong class="text-slate-900">Low entry fee</strong>, daily matches, instant room updates, and fair play.
+        </p>
 
-<footer>
-<h3>ZUNO ESPORTS</h3>
-<p>Play • Compete • Win</p>
-<p style="margin-top:12px">© 2026 ZUNO ESPORTS. All Rights Reserved.</p>
-</footer>
+        <div class="flex flex-col sm:flex-row gap-3.5 max-w-md mx-auto lg:mx-0 pt-1">
+          <button onclick="openDownloadModal()" class="grad-btn flex-1 py-3.5 px-6 rounded-2xl text-base flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="arrow-down-to-line" class="w-5 h-5"></i>
+            <span>Download App</span>
+          </button>
+          <a href="#install" class="py-3.5 px-6 rounded-2xl bg-white/90 border-2 border-sky-400/80 text-slate-900 font-bold text-base flex items-center justify-center gap-2 hover:bg-sky-50 transition">
+            <span>How to Play</span>
+          </a>
+        </div>
 
-<script>
-const colors=["#ff3030","#00aaff","#a855f7","#ff8c00","#00c878"];
-let i=0;
-setInterval(()=>{
-document.documentElement.style.setProperty("--main",colors[i]);
-i=(i+1)%colors.length;
-},2500);
-</script>
+        <!-- Compact App Meta -->
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1 text-xs font-semibold text-slate-600">
+          <span class="px-3 py-1 rounded-full bg-white/80 border border-sky-200">v2.4.1 • 28.4 MB</span>
+          <span class="px-3 py-1 rounded-full bg-white/80 border border-sky-200">Android 7.0+</span>
+          <span class="px-3 py-1 rounded-full bg-white/80 border border-sky-200">Low Entry Fee (₹10+)</span>
+        </div>
+      </div>
 
+      <!-- Right Column: Tilted Mobile Phone Mockup -->
+      <div class="lg:col-span-6 flex justify-center">
+        <div class="phone-tilt w-full max-w-[360px] rounded-[34px] p-[3px] grad-border shadow-2xl">
+          <div class="bg-white rounded-[31px] overflow-hidden border border-white">
+            <!-- Phone Top Bar -->
+            <div class="bg-gradient-to-r from-sky-600 to-sky-500 px-4 py-3 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center font-extrabold text-xs">Z</div>
+                <span class="zuno-wordmark text-xs !bg-none !text-white not-italic tracking-wide">ZUNO ESPORTS</span>
+              </div>
+              <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">LIVE</span>
+            </div>
+
+            <div class="p-4 space-y-4">
+              <!-- Notice Pill -->
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-sky-50 border border-sky-100 rounded-xl px-3 py-2">
+                <span class="text-orange-500">⚡</span>
+                <span>Low entry fee. Fair play.</span>
+              </div>
+
+              <!-- How to Join Banner -->
+              <div class="card-shimmer rounded-2xl p-4 bg-gradient-to-r from-orange-400 via-amber-100 to-sky-400 border border-white/70">
+                <div class="text-lg font-black italic text-slate-900 leading-tight">
+                  HOW TO JOIN<br />A MATCH
+                </div>
+                <a href="#install" class="inline-block mt-2.5 px-3 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">
+                  More details
+                </a>
+              </div>
+
+              <!-- My Matches -->
+              <div>
+                <div class="text-xs font-bold text-slate-800 mb-2">My Matches</div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+                    <div class="w-8 h-8 mx-auto rounded-lg bg-orange-500 text-white flex items-center justify-center mb-1">
+                      <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-700">Ongoing</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+                    <div class="w-8 h-8 mx-auto rounded-lg bg-sky-500 text-white flex items-center justify-center mb-1">
+                      <i data-lucide="calendar" class="w-4 h-4"></i>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-700">Upcoming</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5">
+                    <div class="w-8 h-8 mx-auto rounded-lg bg-orange-500 text-white flex items-center justify-center mb-1">
+                      <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="text-[11px] font-bold text-slate-700">Completed</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Game Modes -->
+              <div id="modes">
+                <div class="text-xs font-bold text-slate-800 mb-2">Game Modes</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="card-shimmer rounded-2xl p-3.5 h-24 flex flex-col justify-end bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-sm">
+                    <div class="text-sm font-extrabold">BR Survival</div>
+                    <div class="text-[10px] opacity-90">Low entry fee • ₹15</div>
+                  </div>
+                  <div class="card-shimmer rounded-2xl p-3.5 h-24 flex flex-col justify-end bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-sm">
+                    <div class="text-sm font-extrabold">Clash Squad</div>
+                    <div class="text-[10px] opacity-90">Low entry fee • ₹10</div>
+                  </div>
+                  <div class="card-shimmer rounded-2xl p-3.5 h-24 flex flex-col justify-end bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">
+                    <div class="text-sm font-extrabold">Lone Wolf</div>
+                    <div class="text-[10px] opacity-90">Low entry fee • ₹10</div>
+                  </div>
+                  <div class="card-shimmer rounded-2xl p-3.5 h-24 flex flex-col justify-end bg-gradient-to-br from-sky-400 to-cyan-600 text-white shadow-sm">
+                    <div class="text-sm font-extrabold">Daily Cup</div>
+                    <div class="text-[10px] opacity-90">Low entry fee</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Phone Nav -->
+              <div class="pt-2 border-t border-slate-100 grid grid-cols-4 text-center text-[10px] font-bold text-slate-600">
+                <div class="flex flex-col items-center gap-0.5 text-sky-600">
+                  <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                  <span>Winners</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <i data-lucide="swords" class="w-3.5 h-3.5"></i>
+                  <span>Matches</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5 text-orange-600">
+                  <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                  <span>Home</span>
+                </div>
+                <div class="flex flex-col items-center gap-0.5">
+                  <i data-lucide="more-horizontal" class="w-3.5 h-3.5"></i>
+                  <span>Menu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Match Lobby Preview -->
+    <section id="preview" class="mt-16 bg-white/85 backdrop-blur rounded-3xl border border-sky-200/80 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <div class="zuno-wordmark text-sm not-italic">ZUNO ESPORTS</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Live Match Lobby Preview</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="modeTabs">
+          <button onclick="switchTab('solo')" data-tab="solo" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer">SOLO PER KILL</button>
+          <button onclick="switchTab('duo')" data-tab="duo" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-slate-700 cursor-pointer">DUO PER KILL</button>
+          <button onclick="switchTab('lone')" data-tab="lone" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-slate-700 cursor-pointer">LONE WOLF</button>
+          <button onclick="switchTab('cs')" data-tab="cs" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-slate-700 cursor-pointer">CLASH SQUAD</button>
+        </div>
+      </div>
+
+      <div id="matchCards" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Install Guide & Recent Winners -->
+    <section id="install" class="mt-10 grid lg:grid-cols-12 gap-6">
+      <!-- 3-Step Install Guide -->
+      <div class="lg:col-span-7 bg-white/85 rounded-3xl border border-sky-200/80 p-6 shadow-sm">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4">How to Install Zuno eSports APK</h3>
+        <div class="grid sm:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+            <div class="w-7 h-7 rounded-lg grad-btn flex items-center justify-center text-xs mb-2">1</div>
+            <div class="font-bold text-sm text-slate-900">Download APK</div>
+            <p class="text-xs text-slate-600 mt-1">Tap Download App to get the latest verified Zuno eSports file.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+            <div class="w-7 h-7 rounded-lg grad-btn flex items-center justify-center text-xs mb-2">2</div>
+            <div class="font-bold text-sm text-slate-900">Allow Unknown Apps</div>
+            <p class="text-xs text-slate-600 mt-1">Enable Install from Unknown Sources in your Android settings.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+            <div class="w-7 h-7 rounded-lg grad-btn flex items-center justify-center text-xs mb-2">3</div>
+            <div class="font-bold text-sm text-slate-900">Join &amp; Compete</div>
+            <p class="text-xs text-slate-600 mt-1">Enter your Free Fire UID, pay a low entry fee, and win daily.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Winners -->
+      <div class="lg:col-span-5 bg-white/85 rounded-3xl border border-sky-200/80 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-extrabold text-slate-900">Recent Winners</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700">Leaderboard</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Winners will appear here after our first match.</p>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs">
+              <span class="font-bold text-slate-700">#1 Pending Lobby</span>
+              <span class="font-extrabold text-sky-600">₹500 Pool</span>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs">
+              <span class="font-bold text-slate-700">#2 Pending Lobby</span>
+              <span class="font-extrabold text-orange-600">₹250 Pool</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="openDownloadModal()" class="mt-4 w-full grad-btn py-2.5 rounded-xl text-xs cursor-pointer">
+          Claim Your Spot in Next Match
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-sky-200/70 bg-white/80 py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-extrabold text-slate-900 flex items-center justify-center sm:justify-start gap-1.5">
+          <span>© 2026</span>
+          <span class="zuno-wordmark text-sm">ZUNO</span>
+          <span class="zuno-sub text-[11px] font-bold text-slate-700">eSports</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-0.5">Low entry fee tournaments • 18+ Fair Play Policy. Not affiliated with Garena Free Fire.</p>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-bold text-slate-600">
+        <a href="#preview" class="hover:text-sky-600 transition-colors">Matches</a>
+        <a href="#install" class="hover:text-orange-500 transition-colors">Install Guide</a>
+        <button onclick="openDownloadModal()" class="hover:text-sky-600 transition-colors cursor-pointer">APK Link</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Download Modal -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-white rounded-3xl border border-sky-100 shadow-2xl p-6 sm:p-7 relative">
+      <button onclick="closeDownloadModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer" aria-label="Close">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="text-center">
+        <div id="modalIconBox" class="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center mx-auto mb-4">
+          <span class="font-extrabold text-2xl text-sky-600">3</span>
+        </div>
+
+        <h3 id="modalTitle" class="font-extrabold text-xl text-slate-900 mb-1">
+          Starting in 3 seconds...
+        </h3>
+        <p id="modalSubtitle" class="text-xs font-medium text-slate-500 mb-5">
+          Downloading <span class="zuno-wordmark text-[11px] px-0.5">ZUNO</span> <span class="zuno-sub text-[9px] font-bold text-slate-700">eSports</span> v2.4.1 APK...
+        </p>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-sky-100 rounded-full overflow-hidden mb-2">
+          <div id="modalProgress" class="h-full w-0 rounded-full transition-all duration-300 grad-btn"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-5">
+          <span id="modalStatus">Preparing secure link...</span>
+          <span id="modalPercent" class="text-sky-600">0%</span>
+        </div>
+
+        <button id="modalDoneBtn" onclick="closeDownloadModal()" class="hidden w-full grad-btn text-slate-900 font-extrabold text-sm py-3 rounded-xl cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Match Lobby Data
+    const MATCHES = {
+      solo: [
+        { tag1: 'SOLO', tag2: 'BERMUDA', slots: '48 SLOTS', title: 'FF - SOLO BR', prize: '500', entry: '₹15', fill: 100, full: true, time: 'Today, 12:00 PM' },
+        { tag1: 'SOLO', tag2: 'PURGATORY', slots: '48 SLOTS', title: 'FF - SOLO PER KILL', prize: '800', entry: '₹20', fill: 68, full: false, time: 'Today, 04:30 PM' }
+      ],
+      duo: [
+        { tag1: 'DUO', tag2: 'BERMUDA', slots: '24 TEAMS', title: 'FF - DUO RUSH', prize: '1,200', entry: '₹30', fill: 82, full: false, time: 'Today, 06:00 PM' },
+        { tag1: 'DUO', tag2: 'ALPINE', slots: '24 TEAMS', title: 'FF - DUO PER KILL', prize: '900', entry: '₹20', fill: 100, full: true, time: 'Today, 08:00 PM' }
+      ],
+      lone: [
+        { tag1: '1V1', tag2: 'IRON CAGE', slots: '16 PLAYERS', title: 'FF - LONE WOLF', prize: '300', entry: '₹10', fill: 55, full: false, time: 'Today, 05:15 PM' },
+        { tag1: '1V1', tag2: 'LONE WOLF', slots: '32 PLAYERS', title: 'FF - DAILY CUP', prize: '600', entry: '₹15', fill: 90, full: false, time: 'Today, 09:00 PM' }
+      ],
+      cs: [
+        { tag1: '4V4', tag2: 'CLASH SQUAD', slots: '8 TEAMS', title: 'FF - CS CUSTOM', prize: '1,500', entry: '₹40', fill: 75, full: false, time: 'Today, 07:30 PM' },
+        { tag1: '4V4', tag2: 'NO LIMIT', slots: '8 TEAMS', title: 'FF - CS SHOWDOWN', prize: '1,000', entry: '₹25', fill: 100, full: true, time: 'Today, 10:00 PM' }
+      ]
+    };
+
+    function renderMatches(mode) {
+      const container = document.getElementById('matchCards');
+      const list = MATCHES[mode] || MATCHES.solo;
+      container.innerHTML = list.map(m => `
+        <div class="bg-white rounded-2xl p-4 border ${m.full ? 'border-slate-200' : 'border-sky-200'} shadow-sm">
+          <div class="flex justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-600 text-[10px] font-bold uppercase">${m.tag1}</span>
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-600 text-[10px] font-bold uppercase">${m.tag2}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold uppercase">${m.slots}</span>
+              </div>
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${m.title}</h3>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-bold text-slate-500">
+                <span>PRIZE POOL</span>
+                <span class="text-sm font-extrabold text-orange-600">₹${m.prize}</span>
+                <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">Low entry fee: ${m.entry}</span>
+              </div>
+            </div>
+            <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-sky-800 via-sky-600 to-slate-900 flex flex-col items-center justify-center text-center p-1.5 shrink-0">
+              <span class="text-[9px] font-extrabold text-sky-200 uppercase">Zuno</span>
+              <span class="text-[10px] font-extrabold text-white leading-tight mt-0.5">${m.tag1}</span>
+            </div>
+          </div>
+
+          <div class="mt-3.5 w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full rounded-full ${m.full ? 'bg-rose-400' : 'bg-gradient-to-r from-amber-400 via-orange-500 to-sky-500'}" style="width: ${m.fill}%"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mt-3">
+            <span class="text-[11px] font-semibold text-slate-500">${m.time}</span>
+            ${m.full
+              ? '<button class="px-5 py-1.5 rounded-lg bg-rose-400 text-white text-xs font-extrabold uppercase cursor-not-allowed">FULL</button>'
+              : '<button onclick="openDownloadModal()" class="grad-btn px-5 py-1.5 rounded-lg text-xs font-extrabold uppercase cursor-pointer">JOIN</button>'
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(mode) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === mode;
+        btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+          active ? 'bg-slate-900 text-white' : 'bg-sky-100 text-slate-700'
+        }`;
+      });
+      renderMatches(mode);
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    }
+
+    // Download Modal Logic
+    let countdownTimer = null;
+    let progressTimer = null;
+
+    const modal = document.getElementById('downloadModal');
+    const modalIconBox = document.getElementById('modalIconBox');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalProgress = document.getElementById('modalProgress');
+    const modalStatus = document.getElementById('modalStatus');
+    const modalPercent = document.getElementById('modalPercent');
+    const modalDoneBtn = document.getElementById('modalDoneBtn');
+
+    function clearTimers() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      if (progressTimer) clearInterval(progressTimer);
+    }
+
+    function openDownloadModal() {
+      clearTimers();
+      document.getElementById('mobileNav').classList.add('hidden');
+
+      let seconds = 3;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modalProgress.style.width = '0%';
+      modalPercent.textContent = '0%';
+      modalTitle.textContent = `Starting in ${seconds} seconds...`;
+      modalSubtitle.innerHTML = 'Downloading <span class="zuno-wordmark text-[11px] px-0.5">ZUNO</span> <span class="zuno-sub text-[9px] font-bold text-slate-700">eSports</span> v2.4.1 APK...';
+      modalStatus.textContent = 'Preparing secure link...';
+      modalDoneBtn.classList.add('hidden');
+      modalIconBox.innerHTML = `<span class="font-extrabold text-2xl text-sky-600">${seconds}</span>`;
+
+      countdownTimer = setInterval(() => {
+        seconds--;
+        if (seconds > 0) {
+          modalTitle.textContent = `Starting in ${seconds} seconds...`;
+          modalIconBox.innerHTML = `<span class="font-extrabold text-2xl text-sky-600">${seconds}</span>`;
+        } else {
+          clearInterval(countdownTimer);
+          runProgress();
+        }
+      }, 1000);
+    }
+
+    function runProgress() {
+      let pct = 0;
+      modalTitle.textContent = 'Downloading APK...';
+      modalStatus.textContent = 'Fetching v2.4.1 (28.4 MB)...';
+      modalIconBox.innerHTML = '<i data-lucide="loader-2" class="w-7 h-7 text-sky-600 animate-spin"></i>';
+      lucide.createIcons();
+
+      progressTimer = setInterval(() => {
+        pct += Math.floor(Math.random() * 18) + 12;
+        if (pct >= 100) {
+          pct = 100;
+          clearInterval(progressTimer);
+          modalProgress.style.width = '100%';
+          modalPercent.textContent = '100%';
+          modalTitle.textContent = 'Download Started!';
+          modalSubtitle.innerHTML = '<span class="zuno-wordmark text-[11px] px-0.5">ZUNO</span> <span class="zuno-sub text-[9px] font-bold text-slate-700">eSports</span> v2.4.1 APK is ready to install.';
+          modalStatus.textContent = 'Verified & 100% Safe';
+          modalIconBox.innerHTML = '<i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-500"></i>';
+          modalDoneBtn.classList.remove('hidden');
+          lucide.createIcons();
+
+          // ==============================================================
+          // PASTE YOUR REAL APK DOWNLOAD URL BELOW:
+          // window.location.href = 'https://your-domain.com/Zuno-eSports-v2.4.1.apk';
+          // ==============================================================
+        } else {
+          modalProgress.style.width = pct + '%';
+          modalPercent.textContent = pct + '%';
+        }
+      }, 300);
+    }
+
+    function closeDownloadModal() {
+      clearTimers();
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Initial render
+    renderMatches('solo');
+  </script>
 </body>
 </html>
